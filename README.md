@@ -40,3 +40,14 @@
 - 知识点文档统一使用 [`docs/_template.md`](docs/_template.md)：必选段落保证基本信息完整，可选段落按主题取用。
 - 组件编号（如 `C2.4`）以 [five-layers.md](docs/07-architecture/five-layers.md) 为准，各文档用编号互相引用。
 - 引用开源代码注明仓库、文件路径、版本和许可证；引用文章只写转述和短引用，附原文链接。
+
+## 许可证
+
+| 内容 | 许可证 | 文件 |
+|---|---|---|
+| 文档：`docs/`、`notes/`、`case-studies/` 等除代码外的全部内容 | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)：可自由分享和改编，须署名，不得用于商业目的 | [LICENSE](LICENSE) |
+| 代码：`examples/` 下的全部内容，以及文档中的代码片段 | MIT | [examples/LICENSE](examples/LICENSE) |
+
+Copyright (c) 2026 kiwihouling。
+
+文中摘录的第三方内容（pi、OpenCode 源码片段，How to Build an Agent 原文的短引用）版权归原作者所有，按各自许可证使用，不适用上述许可。

@@ -4,7 +4,11 @@ source: https://ampcode.com/notes/how-to-build-an-agent
 author: Thorsten Ball
 date: 2025-04-15
 layer: C1
-components: [C1.1, C1.2, C1.3, C1.4, C3.1]
+components:
+  - C1.1
+  - C1.2
+  - C1.4
+  - C3.1
 status: draft
 updated: 2026-07-15
 ---
