@@ -454,22 +454,6 @@ RAG 不是一个模型，而是几类模型分工：
 6. **没有测试集的优化都是凭感觉**。先建 50～200 个问题的评估集，再动手调参。
 7. 坑：建库和查询用了不同的 Embedding 模型；新旧版本文档同时在库里却没有版本元数据；一次检索返回过多内容撑满上下文；知识库只有几百页，其实直接放进上下文即可，不需要 RAG。
 
-## 关联与参考
-
-- 相关知识点：
-  - [五层架构与组件清单](../07-architecture/five-layers.md)：C2.5 记忆、C2.6 上下文组装与裁剪、C3.3 子 agent
-  - [工具描述写法指南](../02-tools/tool-description-guide.md)：检索工具的 description 怎么写
-  - 计划中：compaction.md、memory.md
-- 参考资料：
-  - Anthropic，[*Effective context engineering for AI agents*](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
-  - Thariq Shihipar，[*Seeing like an agent: how we design tools in Claude Code*](https://claude.dev/blog/seeing-like-an-agent/)（2026-04-10）
-  - Anthropic，[*Introducing Contextual Retrieval*](https://www.anthropic.com/news/contextual-retrieval)（2024-09）
-  - Isuru Maduranga，[*Harness Engineering 101*, Chapter 15: RAG Was a Harness Pattern All Along](https://github.com/IsuruMaduranga/harness-engineering-101/blob/main/src/15-rag.md)：用 push / pull 重新理解 RAG，各变体都是“选哪些文本、怎么选”的不同答案
-  - Lewis et al.，[*Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*](https://arxiv.org/abs/2005.11401)（2020）：RAG 这个名称的出处
-  - [NirDiamant/RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques)：各类 RAG 技巧的 Notebook 合集
-  - [Ragas](https://github.com/explodinggradients/ragas)：RAG 评估工具
-  - Self-RAG（Asai et al., 2023）、CRAG（Yan et al., 2024）、Lost in the Middle（Liu et al., 2023）
-
 ## 概念辨析
 
 **推送式与拉取式（传统 RAG 与 Agentic RAG）**
@@ -533,3 +517,19 @@ RAG 不是一个模型，而是几类模型分工：
 - 在中文企业文档上，BGE-M3 与 Qwen3-Embedding 的实测对比。
 - GraphRAG（Microsoft GraphRAG、LightRAG）在"全局总结"类问题上相比普通 RAG 的收益与成本。
 - pi 中把向量检索做成扩展工具，与 pi-hermes-memory 的 FTS5 方案在记忆检索上的效果对比。
+
+## 关联与参考
+
+- 相关知识点：
+  - [五层架构与组件清单](../07-architecture/five-layers.md)：C2.5 记忆、C2.6 上下文组装与裁剪、C3.3 子 agent
+  - [工具描述写法指南](../02-tools/tool-description-guide.md)：检索工具的 description 怎么写
+  - 计划中：compaction.md、memory.md
+- 参考资料：
+  - Anthropic，[*Effective context engineering for AI agents*](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+  - Thariq Shihipar，[*Seeing like an agent: how we design tools in Claude Code*](https://claude.dev/blog/seeing-like-an-agent/)（2026-04-10）
+  - Anthropic，[*Introducing Contextual Retrieval*](https://www.anthropic.com/news/contextual-retrieval)（2024-09）
+  - Isuru Maduranga，[*Harness Engineering 101*, Chapter 15: RAG Was a Harness Pattern All Along](https://github.com/IsuruMaduranga/harness-engineering-101/blob/main/src/15-rag.md)：用 push / pull 重新理解 RAG，各变体都是“选哪些文本、怎么选”的不同答案
+  - Lewis et al.，[*Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*](https://arxiv.org/abs/2005.11401)（2020）：RAG 这个名称的出处
+  - [NirDiamant/RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques)：各类 RAG 技巧的 Notebook 合集
+  - [Ragas](https://github.com/explodinggradients/ragas)：RAG 评估工具
+  - Self-RAG（Asai et al., 2023）、CRAG（Yan et al., 2024）、Lost in the Middle（Liu et al., 2023）
