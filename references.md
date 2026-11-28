@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | [How to Build an Agent](https://ampcode.com/notes/how-to-build-an-agent) | Thorsten Ball | 2025-04-15 | 用不到 400 行 Go 代码实现一个能读写文件的编码 agent，说明 agent 的核心就是“模型 + 循环 + 工具” | [导读](notes/how-to-build-an-agent.md) |
 | [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Anthropic | 2025-09 | 从提示词工程到上下文工程：注意力预算、即时检索与混合策略、压缩、结构化笔记、子 agent | [RAG](docs/03-context/rag.md) |
-| [Seeing like an agent: how we design tools in Claude Code](https://claude.dev/blog/seeing-like-an-agent/) | Thariq Shihipar | — | Claude Code 的工具设计复盘：从 RAG 改为 grep、渐进式披露、从 Todo 到 Task | [RAG](docs/03-context/rag.md) |
+| [Seeing like an agent: how we design tools in Claude Code](https://claude.dev/blog/seeing-like-an-agent/) | Thariq Shihipar | 2026-04-10 | Claude Code 的工具设计复盘：从 RAG 改为 grep、渐进式披露、从 Todo 到 Task | [RAG](docs/03-context/rag.md) |
 | [Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) | Anthropic | 2024-09 | 建索引前给每个分块补一句背景说明，配合 BM25 和重排序，检索失败率降低 67% | [RAG](docs/03-context/rag.md) |
 
 ## 论文

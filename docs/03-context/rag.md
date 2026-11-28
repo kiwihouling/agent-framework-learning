@@ -454,7 +454,7 @@ RAG 不是一个模型，而是几类模型分工：
   - 计划中：compaction.md、memory.md
 - 参考资料：
   - Anthropic，[*Effective context engineering for AI agents*](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
-  - Thariq Shihipar，[*Seeing like an agent: how we design tools in Claude Code*](https://claude.dev/blog/seeing-like-an-agent/)
+  - Thariq Shihipar，[*Seeing like an agent: how we design tools in Claude Code*](https://claude.dev/blog/seeing-like-an-agent/)（2026-04-10）
   - Anthropic，[*Introducing Contextual Retrieval*](https://www.anthropic.com/news/contextual-retrieval)（2024-09）
   - [NirDiamant/RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques)：各类 RAG 技巧的 Notebook 合集
   - [Ragas](https://github.com/explodinggradients/ragas)：RAG 评估工具
