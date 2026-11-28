@@ -9,12 +9,14 @@
 | [How to Build an Agent](https://ampcode.com/notes/how-to-build-an-agent) | Thorsten Ball | 2025-04-15 | 用不到 400 行 Go 代码实现一个能读写文件的编码 agent，说明 agent 的核心就是“模型 + 循环 + 工具” | [导读](notes/how-to-build-an-agent.md) |
 | [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Anthropic | 2025-09 | 从提示词工程到上下文工程：注意力预算、即时检索与混合策略、压缩、结构化笔记、子 agent | [RAG](docs/03-context/rag.md) |
 | [Seeing like an agent: how we design tools in Claude Code](https://claude.dev/blog/seeing-like-an-agent/) | Thariq Shihipar | 2026-04-10 | Claude Code 的工具设计复盘：从 RAG 改为 grep、渐进式披露、从 Todo 到 Task | [RAG](docs/03-context/rag.md) |
+| [Harness Engineering 101 第 15 章：RAG Was a Harness Pattern All Along](https://github.com/IsuruMaduranga/harness-engineering-101/blob/main/src/15-rag.md) | Isuru Maduranga | 2026-09（持续更新） | 把 RAG 还原为“决定往上下文里放什么”：push（harness 预先猜）与 pull（模型边推理边取），各种变体只是检索方式的调优 | [RAG](docs/03-context/rag.md) |
 | [Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) | Anthropic | 2024-09 | 建索引前给每个分块补一句背景说明，配合 BM25 和重排序，检索失败率降低 67% | [RAG](docs/03-context/rag.md) |
 
 ## 论文
 
 | 标题 | 作者 | 日期 | 一句话说明 | 引用位置 |
 |---|---|---|---|---|
+| [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) | Lewis et al. | 2020-05 | RAG 这个名称的出处：检索器与生成模型（BART）联合训练，用于知识密集型任务 | [RAG](docs/03-context/rag.md) |
 | [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172) | Liu et al. | 2023-07 | 关键信息放在长上下文中间时，模型利用效果最差；放在开头或结尾最好 | [RAG](docs/03-context/rag.md) |
 | [Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection](https://arxiv.org/abs/2310.11511) | Asai et al. | 2023-10 | 让模型自己判断是否需要检索、检索结果是否可靠、回答是否有依据 | [RAG](docs/03-context/rag.md) |
 | [Corrective Retrieval Augmented Generation（CRAG）](https://arxiv.org/abs/2401.15884) | Yan et al. | 2024-01 | 先评估检索质量，质量差时改写查询或转向网页搜索 | [RAG](docs/03-context/rag.md) |

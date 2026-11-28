@@ -192,9 +192,15 @@ RAG 不是一个独立组件，而是**上下文工程（C2）中"获取外部�
 
 ### 四、与 agent 的对接方式
 
-按 agent 的自主程度从低到高，有三种方式。
+三种方式最后都会把检索结果放进上下文，区别在于**谁决定检索什么**、**在推理之前还是推理过程中检索**。由 harness 在推理前猜测并塞入的叫**推送式（push）**，由模型在推理中按需取用的叫**拉取式（pull）**。按模型的自主程度从低到高：
 
-**方式一：前置注入（固定流水线）**
+| | 谁决定 | 什么时候检索 | 次数 |
+|---|---|---|---|
+| 方式一 推送式 | harness | 模型推理之前，只凭问题原文 | 一次 |
+| 方式二 拉取式 | 模型 | 推理过程中，按需检索 | 一次或几次 |
+| 方式三 多轮拉取 | 模型 | 推理过程中，带自我评估 | 多轮 |
+
+**方式一：推送式（Push）：harness 预先检索并放入上下文**
 
 ```text
 用户问题 ──→ [RAG 流水线，每次必跑] ──→ 结果写入 prompt ──→ 模型 ──→ 回答
@@ -202,10 +208,12 @@ RAG 不是一个独立组件，而是**上下文工程（C2）中"获取外部�
 
 - 对接点：调用模型之前，由 harness 代码执行检索。
 - 控制权在 harness，模型被动接收。
-- 快、便宜、行为可预测；但每个问题都会检索，而且只检索一次，没有补救机会。
-- 适合问题类型单一的场景，如 FAQ 客服。
+- harness 只能凭问题原文猜模型需要什么，猜错了模型会照着错误的资料自信地回答；多跳问题（需要先查到 A 才知道该查 B）基本无法预先取齐。
+- 快、便宜、行为可预测：一次检索加一次模型调用。
+- 适合问题类型单一、单跳、调用量大的场景，如 FAQ 客服。没有 agent 循环的场景（批处理、一次性 API 调用、延迟要求严格）也只能用它。
+- 这就是经典 RAG，它为什么曾是标准做法见"演进与取舍"。
 
-**方式二：检索作为工具（当前主流）**
+**方式二：拉取式（Pull）：检索作为工具，由模型按需调用（当前主流）**
 
 ```text
 用户问题 → 模型 ─思考：要查资料吗？─→ 调用 search_knowledge_base → 结果作为 tool_result 回传
@@ -260,7 +268,7 @@ RAG 不是一个独立组件，而是**上下文工程（C2）中"获取外部�
 | 下钻接口 | 提供 `read_document(id)`，从片段展开到全文，即渐进式披露 |
 | "没找到"信号 | 明确返回 `total_found: 0` 和建议，让 agent 知道该换方法 |
 
-**方式三：Agentic RAG（多轮、自我评估）**
+**方式三：多轮拉取（Agentic RAG）：模型多轮检索、自我评估**
 
 ```text
             ┌──────── 不够或不对，换个查法 ────────┐
@@ -278,7 +286,7 @@ RAG 不是一个独立组件，而是**上下文工程（C2）中"获取外部�
 
 **三种方式对比**：
 
-| | 前置注入 | 作为工具 | Agentic RAG |
+| | 推送式 | 拉取式 | 多轮拉取 |
 |---|---|---|---|
 | 延迟 | 低 | 中 | 高 |
 | 成本 | 低 | 中 | 高 |
@@ -286,7 +294,7 @@ RAG 不是一个独立组件，而是**上下文工程（C2）中"获取外部�
 | 可控性 | 高 | 中 | 低 |
 | 典型场景 | FAQ 客服 | 通用助手 | 研究分析、复杂排查 |
 
-多数场景用方式二即可，复杂场景再升级到方式三。
+多数场景用方式二即可，复杂场景再升级到方式三。设计规则可以概括为：**需要推理来引导阅读时用拉取，要读什么可以预先确定时用推送**。两者也可以组合：先便宜地推送明显相关的内容，其余交给拉取工具。编码 agent 就是这样：CLAUDE.md / AGENTS.md 是推送，grep 是拉取。
 
 ### 五、找不到怎么办
 
@@ -377,7 +385,7 @@ RAG 不是一个模型，而是几类模型分工：
   > While RAG was powerful and fast, it required indexing and setup and could be fragile across a host of different environments. Most importantly, Claude was given this context instead of finding the context itself.
 
 - **解读**：
-  - 早期版本采用方式一（前置注入），后来改为方式二、三：给模型 Grep 等工具，让它自己构建上下文。
+  - 早期版本采用方式一（推送式），后来改为方式二、三（拉取式）：给模型 Grep 等工具，让它自己构建上下文。
   - 放弃的理由有工程上的（要建索引、跨环境容易出故障），也有理念上的（上下文应该由模型自己找）。
   - 后一篇文章把 Claude Code 描述为**混合策略**：CLAUDE.md 预先放进上下文，代码库用 glob、grep 即时检索，从而避开索引过时和语法树复杂的问题。
   - 这个转变的前提是模型变强。原文提到，一年内 Claude 从"基本不会自己构建上下文"进步到"能跨多层文件做嵌套搜索"。
@@ -456,15 +464,19 @@ RAG 不是一个模型，而是几类模型分工：
   - Anthropic，[*Effective context engineering for AI agents*](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
   - Thariq Shihipar，[*Seeing like an agent: how we design tools in Claude Code*](https://claude.dev/blog/seeing-like-an-agent/)（2026-04-10）
   - Anthropic，[*Introducing Contextual Retrieval*](https://www.anthropic.com/news/contextual-retrieval)（2024-09）
+  - Isuru Maduranga，[*Harness Engineering 101*, Chapter 15: RAG Was a Harness Pattern All Along](https://github.com/IsuruMaduranga/harness-engineering-101/blob/main/src/15-rag.md)：用 push / pull 重新理解 RAG，各变体都是“选哪些文本、怎么选”的不同答案
+  - Lewis et al.，[*Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*](https://arxiv.org/abs/2005.11401)（2020）：RAG 这个名称的出处
   - [NirDiamant/RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques)：各类 RAG 技巧的 Notebook 合集
   - [Ragas](https://github.com/explodinggradients/ragas)：RAG 评估工具
   - Self-RAG（Asai et al., 2023）、CRAG（Yan et al., 2024）、Lost in the Middle（Liu et al., 2023）
 
 ## 概念辨析
 
-**传统 RAG 与 agentic search（即时检索）**
+**推送式与拉取式（传统 RAG 与 agentic search）**
 
-| 维度 | 传统 RAG（预先检索） | Agentic search（即时检索） |
+同一组概念有几套叫法：推送式 = push = 预先检索（pre-inference retrieval）= 传统 RAG；拉取式 = pull = 即时检索（just-in-time）= agentic search。
+
+| 维度 | 推送式（传统 RAG） | 拉取式（agentic search） |
 |---|---|---|
 | 谁决定检索什么 | 固定流水线 | 模型自己 |
 | 检索次数 | 一次 | 多轮，按需追查 |
@@ -474,12 +486,45 @@ RAG 不是一个模型，而是几类模型分工：
 | 代价 | 建索引麻烦，查询快且便宜 | 无需索引，查询慢、消耗 token 多 |
 | 适合 | 海量、非结构化、用词差异大的内容 | 结构清晰、关键词明确、频繁变化的内容（如代码） |
 
-一句话：**传统 RAG 是"先检索再思考"，agentic search 是"边思考边检索"**。二者并不互斥，把高质量的检索包装成工具交给 agent，就是 Agentic RAG。
+一句话：**推送式是"先检索再思考"，拉取式是"边思考边检索"**。二者并不互斥，把高质量的检索包装成工具交给 agent，就是 Agentic RAG。
+
+**RAG 变体速查**
+
+各种 RAG 变体都是在回答同一个问题：选哪些文本、怎么选。每个变体只是多加了一步：
+
+| 名称 | 实际做的事 |
+|---|---|
+| Naive RAG | 一次向量检索，取 top-k 放进上下文 |
+| Hybrid RAG | 关键词和向量两种检索，结果合并 |
+| Re-ranking | 用一个更准的模型先对候选重新排序 |
+| Graph RAG | 索引里存实体关系，检索可以顺着关系走 |
+| Corrective / Self-RAG | 检查检索结果（通常再调一次模型），质量差就重新检索 |
+| Agentic RAG | 把检索做成工具，由模型主导 |
+
+前五行都是检索索引、排序和重试的调优，属于搜索工程；只有最后一行把决定权交给了模型，是结构上的变化。因此不必死记各种名称，只要问：最后放进上下文的是什么？是 harness 还是模型决定的？
 
 ## 演进与取舍
 
-- **固定流水线 → 检索即工具**：随着模型工具调用能力增强，检索的控制权从 harness 转移到模型。
-- **预先检索 → 即时检索 → 混合**：常用的小内容预先放入上下文（如 CLAUDE.md），大而按需的内容即时检索。
+### 为什么最早是推送式
+
+2023 年前后普及的 RAG（向量库检索后拼进提示词）是为 GPT-3.5 时代的聊天机器人设计的。当时一个问题只调用一次模型，模型看到的上下文就是最终版本，无法中途要求补充资料，所以 harness 必须提前猜出模型可能需要的一切。原因有四个：
+
+| 限制 | 说明 |
+|---|---|
+| 没有工具调用机制 | 早期 API 只有“文本进、文本出”，OpenAI 到 2023 年 6 月才推出 function calling。模型无法发出“去搜一下”的请求 |
+| 模型不擅长多步工具使用 | ReAct 等方法已有论文，但当时的模型格式常出错、容易打转、不知何时停止 |
+| 上下文窗口很小 | `gpt-3.5-turbo` 最初只有 4K token，只放得下几个分块，必须一次猜准 |
+| 产品形态是聊天机器人 | 一问一答，要求一两秒内回复，多轮检索又慢又贵 |
+
+工具调用成熟、模型变强后，才能转向拉取式，让检索过程中有了反馈。
+
+需要注意，“RAG 是为 GPT-3.5 发明的”是简化说法。RAG 这个名称出自 2020 年 Lewis 等人的论文，用的是 BART，检索器和生成器联合训练；更早的开放域问答（如 2017 年的 DrQA、2020 年的 REALM）也是“先检索、再阅读”的思路。GPT-3.5 时代流行的是不训练任何东西、只拼提示词的工程版。
+
+### 演进趋势
+
+- **推送式 → 拉取式**：随着模型工具调用能力增强，检索的控制权从 harness 转移到模型。
+- **二选一 → 混合**：常用的小内容推送（如 CLAUDE.md），大而按需的内容拉取。推送式并未过时，在单跳、高并发、低延迟的场景仍是正确选择。
+- **拉取变长时交给子 agent**：大量检索会产生很多中间文本、最后只需要简短结论，适合在子 agent（C3.3）里完成。市面上的 Deep Research 类产品大致就是这个模式。
 - **向量 → 关键词回归**：在编码 agent 中，grep 和 BM25 加上模型多轮检索往往够用；向量检索退为工具箱中的一种工具。
 - **上下文窗口变大并不能取代 RAG**：窗口越长，注意力越分散，成本越高。知识量小（数百页以内）时可以直接全量放入并配合 prompt caching；知识量大时仍需检索。
 
