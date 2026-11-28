@@ -12,7 +12,7 @@
 | 上下文文件 | AGENTS.md、CLAUDE.md 等项目说明，每次请求全文加载 | C2.3 |
 | Skill | 按需加载的操作手册：平时只放索引，用到时读全文 | C2.4 |
 | RAG | 检索增强生成：先检索相关资料放进上下文，再让模型依据资料回答 | [rag.md](docs/03-context/rag.md) |
-| Agentic search | agent 自己用 grep、read 等工具多轮即时检索，而不是由流水线预先检索 | 同上 |
+| Agentic RAG | 拉取式检索：把检索做成工具，由 agent 在推理中自己决定查什么、查几轮；也叫 agentic search | 同上 |
 | Compaction | 上下文快满时把旧对话压缩成摘要 | C2.7 |
 | Prompt caching | 厂商缓存请求中不变的前缀，降低成本和延迟 | C2.8 |
 | MCP | Model Context Protocol，接入外部工具和数据源的标准协议 | C3.2 |
