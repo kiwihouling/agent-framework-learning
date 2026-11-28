@@ -1,14 +1,15 @@
 # 03 上下文工程
 
-> 状态：占位，尚未开始。对应架构层：C2 上下文工程。
+对应架构层：C2 上下文工程。
 
-计划写的知识点：
-
-- request-anatomy.md：一次请求的组成、顺序与缓存
-- system-prompt.md
-- context-files.md：AGENTS.md / CLAUDE.md
-- skills.md
-- memory.md：记忆的三个层次
-- compaction.md
+| 文档 | 状态 | 内容 |
+|---|---|---|
+| [rag.md](rag.md) | ✅ 初稿 | RAG 检索增强生成：离线建索引与在线检索流程、与 agent 的三种对接方式、找不到怎么办、模型选型、效果评估 |
+| request-anatomy.md | 计划 | 一次请求的组成、顺序与缓存 |
+| system-prompt.md | 计划 | |
+| context-files.md | 计划 | AGENTS.md / CLAUDE.md |
+| skills.md | 计划 | |
+| memory.md | 计划 | 记忆的三个层次 |
+| compaction.md | 计划 | |
 
 新增文档时请复制 [`docs/_template.md`](../_template.md)。

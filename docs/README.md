@@ -7,7 +7,7 @@
 | [00-overview](00-overview/) 总览 | — | |
 | [01-agent-loop](01-agent-loop/) 主循环 | C1 | |
 | [02-tools](02-tools/) 工具设计 | C3 基础 | [tool-description-guide.md](02-tools/tool-description-guide.md) |
-| [03-context](03-context/) 上下文工程 | C2 | |
+| [03-context](03-context/) 上下文工程 | C2 | [rag.md](03-context/rag.md) |
 | [04-control](04-control/) 控制与安全 | C4 | |
 | [05-extension](05-extension/) 能力扩展 | C3 | |
 | [06-interaction](06-interaction/) 交互与会话 | C5 | |

@@ -12,6 +12,9 @@
 | 标题 | 作者 | 日期 | 笔记 |
 |---|---|---|---|
 | [How to Build an Agent](https://ampcode.com/notes/how-to-build-an-agent) | Thorsten Ball | 2025-04-15 | [导读](notes/how-to-build-an-agent.md) |
+| [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Anthropic | 2025-09 | 引用于 [RAG](docs/03-context/rag.md) |
+| [Seeing like an agent: how we design tools in Claude Code](https://claude.dev/blog/seeing-like-an-agent/) | Thariq Shihipar | — | 引用于 [RAG](docs/03-context/rag.md) |
+| [Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) | Anthropic | 2024-09 | 引用于 [RAG](docs/03-context/rag.md) |
 
 ## 官方文档
 
