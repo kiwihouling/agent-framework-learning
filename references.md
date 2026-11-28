@@ -1,6 +1,6 @@
 # 资料索引
 
-本仓库引用过的全部外部资料汇总。各文档末尾的“关联与参考”保持不变，这里只做集中索引。
+本仓库引用过的全部外部资料汇总。各文档末尾的“关联与参考”保持不变，这里只做集中索引。没有被引用、但值得一读的资料见文末[延伸阅读](#延伸阅读)。
 
 ## 文章
 
@@ -37,3 +37,21 @@
 | [context-mode](https://github.com/mksglu/context-mode) | Elastic-2.0 | 把工具大输出存进本地索引按需检索，两路关键词检索 + RRF 融合 | [RAG](docs/03-context/rag.md) |
 | [NirDiamant/RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) | 见仓库 | 各类 RAG 技巧的 Notebook 合集，适合入门 | [RAG](docs/03-context/rag.md) |
 | [Ragas](https://github.com/explodinggradients/ragas) | Apache-2.0 | RAG 效果评估工具：忠实度、相关性、上下文精确率与召回率 | [RAG](docs/03-context/rag.md) |
+
+## 延伸阅读
+
+没有被本仓库文档引用、但值得一读的资料，按领域分类。
+
+### 软件架构
+
+| 标题 | 作者 | 一句话说明 | 推荐理由 |
+|---|---|---|---|
+| [The Architecture of Open Source Applications](https://aosabook.org/en/) | Amy Brown、Greg Wilson 主编 | 几十个开源项目（Bash、LLVM、Mercurial、HDFS 等）的作者亲自讲软件的结构和设计取舍。含 AOSA 两卷、*The Performance of Open Source Applications*、*500 Lines or Less*，可免费在线阅读（CC BY 3.0） | 像建筑师看名作一样读好程序；出自原作者之手，讲的是为什么这样设计，而不只是怎么用 |
+
+### UI 设计
+
+（待补充）
+
+### 操作系统
+
+（待补充）
