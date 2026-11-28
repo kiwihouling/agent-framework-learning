@@ -11,3 +11,4 @@
 | 05-permissions | 危险操作审批 | 计划 |
 | 06-compaction | 上下文压缩 | 计划 |
 | 07-subagent | 子 agent | 计划 |
+| [08-vector-index](08-vector-index/) | 向量索引：Flat / IVF / HNSW 逐步查询与规模实验（只依赖 numpy） | ✅ |

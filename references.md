@@ -17,6 +17,7 @@
 | 标题 | 作者 | 日期 | 一句话说明 | 引用位置 |
 |---|---|---|---|---|
 | [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) | Lewis et al. | 2020-05 | RAG 这个名称的出处：检索器与生成模型（BART）联合训练，用于知识密集型任务 | [RAG](docs/03-context/rag.md) |
+| [Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs](https://arxiv.org/abs/1603.09320) | Malkov & Yashunin | 2016-03 | HNSW 原论文：分层图、贪心搜索、启发式选邻居 | [向量库](docs/03-context/vector-db.md) |
 | [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172) | Liu et al. | 2023-07 | 关键信息放在长上下文中间时，模型利用效果最差；放在开头或结尾最好 | [RAG](docs/03-context/rag.md) |
 | [Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection](https://arxiv.org/abs/2310.11511) | Asai et al. | 2023-10 | 让模型自己判断是否需要检索、检索结果是否可靠、回答是否有依据 | [RAG](docs/03-context/rag.md) |
 | [Corrective Retrieval Augmented Generation（CRAG）](https://arxiv.org/abs/2401.15884) | Yan et al. | 2024-01 | 先评估检索质量，质量差时改写查询或转向网页搜索 | [RAG](docs/03-context/rag.md) |
@@ -37,6 +38,11 @@
 | [OpenCode](https://github.com/anomalyco/opencode) | MIT | 开源终端编码 agent | [工具描述写法指南](docs/02-tools/tool-description-guide.md)、[案例](case-studies/opencode/README.md) |
 | [pi-hermes-memory](https://github.com/chandra447/pi-hermes-memory) | MIT | pi 的跨会话记忆扩展，用 SQLite FTS5 + BM25 检索，不用向量 | [RAG](docs/03-context/rag.md) |
 | [context-mode](https://github.com/mksglu/context-mode) | Elastic-2.0 | 把工具大输出存进本地索引按需检索，两路关键词检索 + RRF 融合 | [RAG](docs/03-context/rag.md) |
+| [hnswlib](https://github.com/nmslib/hnswlib) | Apache-2.0 | HNSW 的参考实现（C++ / Python） | [向量库](docs/03-context/vector-db.md) |
+| [pgvector](https://github.com/pgvector/pgvector) | PostgreSQL License | PostgreSQL 的向量扩展，支持 HNSW 和 IVFFlat | [向量库](docs/03-context/vector-db.md) |
+| [FAISS](https://github.com/facebookresearch/faiss) | MIT | Meta 的向量索引库，实现了几乎所有索引类型 | [向量库](docs/03-context/vector-db.md) |
+| [ann-benchmarks](https://ann-benchmarks.com) | — | 向量索引算法的公开基准：召回率与 QPS 曲线 | [向量库](docs/03-context/vector-db.md) |
+| [VectorDBBench](https://github.com/zilliztech/VectorDBBench) | MIT | 向量数据库产品的公开基准 | [向量库](docs/03-context/vector-db.md) |
 | [NirDiamant/RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) | 见仓库 | 各类 RAG 技巧的 Notebook 合集，适合入门 | [RAG](docs/03-context/rag.md) |
 | [Ragas](https://github.com/explodinggradients/ragas) | Apache-2.0 | RAG 效果评估工具：忠实度、相关性、上下文精确率与召回率 | [RAG](docs/03-context/rag.md) |
 
