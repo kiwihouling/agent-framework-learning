@@ -17,6 +17,8 @@
 | 标题 | 作者 | 日期 | 一句话说明 | 引用位置 |
 |---|---|---|---|---|
 | [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) | Lewis et al. | 2020-05 | RAG 这个名称的出处：检索器与生成模型（BART）联合训练，用于知识密集型任务 | [RAG](docs/03-context/rag.md) |
+| [Cognitive Architectures for Language Agents（CoALA）](https://arxiv.org/abs/2309.02427) | Sumers et al. | 2023-09 | 用认知科学整理 agent 的模块：模块化记忆（工作记忆 + 情景 / 语义 / 程序长期记忆）、结构化动作空间 | [五层架构](docs/07-architecture/five-layers.md) |
+| [MemGPT: Towards LLMs as Operating Systems](https://arxiv.org/abs/2310.08560) | Packer et al. | 2023-10 | 借用操作系统分层内存的思路管理上下文，超出窗口的内容放到外部存储（archival memory）按需调入 | [五层架构](docs/07-architecture/five-layers.md) |
 | [Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs](https://arxiv.org/abs/1603.09320) | Malkov & Yashunin | 2016-03 | HNSW 原论文：分层图、贪心搜索、启发式选邻居 | [向量库](docs/03-context/vector-db.md) |
 | [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172) | Liu et al. | 2023-07 | 关键信息放在长上下文中间时，模型利用效果最差；放在开头或结尾最好 | [RAG](docs/03-context/rag.md) |
 | [Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection](https://arxiv.org/abs/2310.11511) | Asai et al. | 2023-10 | 让模型自己判断是否需要检索、检索结果是否可靠、回答是否有依据 | [RAG](docs/03-context/rag.md) |
