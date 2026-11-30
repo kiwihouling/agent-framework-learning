@@ -13,6 +13,7 @@
 | Skill | 按需加载的操作手册：平时只放索引，用到时读全文 | C2.4 |
 | RAG | 检索增强生成：先检索相关资料放进上下文，再让模型依据资料回答 | [rag.md](docs/03-context/rag.md) |
 | Agentic RAG | 拉取式检索：把检索做成工具，由 agent 在推理中自己决定查什么、查几轮；也叫 agentic search | 同上 |
+| 记忆 | agent 自己积累、跨会话保留的信息，分短期、静态长期、动态长期三层 | [memory.md](docs/03-context/memory.md) |
 | 向量库 | 存储向量并按相似度查找最近的 K 条的数据库 | [vector-db.md](docs/03-context/vector-db.md) |
 | ANN | 近似最近邻搜索：牺牲少量准确率换取大幅提速，IVF、HNSW 都属于此类 | 同上 |
 | HNSW | 分层可导航小世界图，目前最常用的向量索引 | 同上 |

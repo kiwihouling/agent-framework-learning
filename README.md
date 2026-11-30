@@ -27,7 +27,7 @@
 | 0 | [docs/00-overview](docs/00-overview/) 总览 | — | |
 | 1 | [docs/01-agent-loop](docs/01-agent-loop/) 主循环 | C1 运行核心 | 导读：[how-to-build-an-agent](notes/how-to-build-an-agent.md) |
 | 2 | [docs/02-tools](docs/02-tools/) 工具设计 | C3 基础 | [工具描述写法指南](docs/02-tools/tool-description-guide.md) |
-| 3 | [docs/03-context](docs/03-context/) 上下文工程 | C2 | [RAG 检索增强生成](docs/03-context/rag.md)、[向量库与向量索引](docs/03-context/vector-db.md) |
+| 3 | [docs/03-context](docs/03-context/) 上下文工程 | C2 | [RAG 检索增强生成](docs/03-context/rag.md)、[向量库与向量索引](docs/03-context/vector-db.md)、[记忆](docs/03-context/memory.md) |
 | 4 | [docs/04-control](docs/04-control/) 控制与安全 | C4 | |
 | 5 | [docs/05-extension](docs/05-extension/) 能力扩展 | C3 | |
 | 6 | [docs/06-interaction](docs/06-interaction/) 交互与会话 | C5 | |

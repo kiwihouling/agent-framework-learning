@@ -10,7 +10,7 @@
 | system-prompt.md | 计划 | |
 | context-files.md | 计划 | AGENTS.md / CLAUDE.md |
 | skills.md | 计划 | |
-| memory.md | 计划 | 记忆的三个层次 |
+| [memory.md](memory.md) | ✅ 初稿 | 记忆：三个层次、上下文的三类来源（记忆/外部知识/环境观察）、写什么何时写、读取与遗忘、pi-hermes-memory 与 CLAUDE.md |
 | compaction.md | 计划 | |
 
 新增文档时请复制 [`docs/_template.md`](../_template.md)。
