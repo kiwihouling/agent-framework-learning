@@ -10,15 +10,16 @@
 
 ## 目录
 
-| 目录 | 内容 |
-|---|---|
-| [`docs/`](docs/) | 知识点文档，按架构层编号，写法见 [`docs/_template.md`](docs/_template.md) |
-| [`case-studies/`](case-studies/) | 开源产品源码拆解 |
-| [`examples/`](examples/) | 可运行示例，由浅到深 |
-| [`notes/`](notes/) | 文章、论文、视频的阅读导读 |
-| [`site/`](site/) | 生成的网页产物 |
-| [`GLOSSARY.md`](GLOSSARY.md) | 术语表 |
-| [`references.md`](references.md) | 资料索引 |
+| 目录                               | 内容                                                        |
+| -------------------------------- | --------------------------------------------------------- |
+| [`docs/`](docs/)                 | 知识点文档，按架构层编号，写法见 [`docs/_template.md`](docs/_template.md) |
+| [`case-studies/`](case-studies/) | 开源产品源码拆解                                                  |
+| [`examples/`](examples/)         | 可运行示例，由浅到深                                                |
+| [`notes/`](notes/)               | 文章、论文、视频的阅读导读                                             |
+| [`side-notes/`](side-notes/)     | 其他日常思考及相关文档                                                 |
+| [`site/`](site/)                 | 生成的网页产物                                                   |
+| [`GLOSSARY.md`](GLOSSARY.md)     | 术语表                                                       |
+| [`references.md`](references.md) | 资料索引                                                      |
 
 ## 学习路线
 

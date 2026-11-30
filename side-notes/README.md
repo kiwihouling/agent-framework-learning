@@ -1,0 +1,7 @@
+# 其他日常思考及相关文档
+
+不套用 `docs/_template.md` 的五段结构，按思考脉络组织，保留 front matter 和文末“关联与参考”。
+
+| 笔记 | 主题 |
+|---|---|
+| [spring-wall-and-idealization.md](spring-wall-and-idealization.md) | 物理：墙的力从哪里来——牛顿力学、弹性力学、量子力学三代解释 |
