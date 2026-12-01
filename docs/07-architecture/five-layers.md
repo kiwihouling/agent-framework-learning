@@ -174,7 +174,7 @@ def handle_user_input(session, user_input):
 - 观察：仓库中同时存在 `packages/core/src/tool/` 和 `packages/opencode/src/tool/` 两套工具目录，后者还包含 `plan.ts`、`task.ts`（子任务）、`skill.ts`、`lsp.ts`、`truncate.ts` 等，与 C4.5、C3.3、C2.4、C2.6 等组件对应。
 - 待补充：包之间的职责划分与依赖关系，放到 [case-studies/opencode](../../case-studies/opencode/) 中详细拆解。
 
-## 要点与坑
+## 要点与常见误区
 
 1. **内核很小，外层很厚**：主循环只有三步，生产产品的复杂度几乎全在 C2–C5。
 2. **上下文是最稀缺的资源**：上下文文件全文加载、技能按需加载、记忆按需检索、工具输出裁剪、子 agent 隔离、压缩，都在解决同一个问题。
