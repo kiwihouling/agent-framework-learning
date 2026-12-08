@@ -20,6 +20,7 @@
 | [`site/`](site/)                 | 生成的网页产物                                                   |
 | [`GLOSSARY.md`](GLOSSARY.md)     | 术语表                                                       |
 | [`references.md`](references.md) | 资料索引                                                      |
+| [`WRITING.md`](WRITING.md)       | 写作规范：禁止项、表达标准、标题与结构、术语处理、文体约定、改稿规则 |
 
 ## 学习路线
 
