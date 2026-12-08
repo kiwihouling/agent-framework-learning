@@ -6,7 +6,7 @@ status: stable
 updated: 2026-12-08
 ---
 
-> 本文件为根目录 [`WRITING.md`](../WRITING.md) 的副本，正本以根目录为准。本篇 AI 味特征见 [ai-flavor.md](ai-flavor.md)。
+> 写作规范正文。AI 味特征见 [ai-flavor.md](ai-flavor.md)。
 
 # 写作规范
 

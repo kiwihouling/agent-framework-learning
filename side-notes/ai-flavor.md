@@ -10,8 +10,7 @@ updated: 2026-12-08
 - 用户偏好通俗、易懂、直接、信息量大的文字，要求目录、段落有逻辑和层次，语句、用词都精准、直接、简单（不是强行简略或缩写）。反感为显得专业而堆抽象术语（如「语气强度超出其可检验命题的承载量」）、用复杂分类和多级编号掩盖信息不足
 - 口语和术语都可以用，只要能把意思说清楚。少用训人的口气、夸张和硬凑的金句；别堆生造术语、分类和多级编号来撑篇幅
 - 
-
-完整条款见 [写作规范](../WRITING.md)——本目录副本：[writing-standards.md](writing-standards.md)。
+完整条款见 [写作规范](writing-standards.md)。
 
 # AI 味的普遍定义
 
@@ -113,4 +112,4 @@ updated: 2026-12-08
 - 相关知识点：[RAG 检索增强生成](../docs/03-context/rag.md)——本文示例的原始议题，即长上下文与检索的分工
 - 同一语域的完整描述：`ClaudeBox/writing-handbook/scenes/01-口语化技术随笔体.md`（另一仓库，含四层特征清单与适用边界）
 - 参考：Anthropic, [Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)——混合检索与 rerank 的对比实验
-- 写作规范：[WRITING.md](../WRITING.md)——本篇「用户偏向」的完整条款
+- 写作规范：[writing-standards.md](writing-standards.md)——本篇「用户偏向」的完整条款
