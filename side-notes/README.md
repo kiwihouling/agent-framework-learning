@@ -5,3 +5,4 @@
 | 笔记 | 主题 |
 |---|---|
 | [spring-wall-and-idealization.md](spring-wall-and-idealization.md) | 物理：墙的力从哪里来——牛顿力学、弹性力学、量子力学三代解释 |
+| [ai-flavor.md](ai-flavor.md) | 写作：AI 味的两种形态——口语化随笔体与伪严谨体，以及可检验的判定方法 |
